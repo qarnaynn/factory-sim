@@ -1,6 +1,6 @@
 # Capstone 3 - Kenari planning desk
 
-## what problem this solves (short version)
+## what problem this solves
 
 Kenari Electronics makes PCB stuff on 6 stations. The problem is the plan they make in the morning is already wrong by the afternoon. machine breaks, supplier late, engineering change part (ECN), customer push rush order. and most of that info only comes as whatsapp / email text, not clean data.
 
