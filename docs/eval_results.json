@@ -1,0 +1,242 @@
+{
+ "when": "2026-12-08 23:08",
+ "llm": false,
+ "scenarios": {
+  "practice1.json": {
+   "baseline": {
+    "total": 60669.2,
+    "cost": {
+     "expedite": 0.0,
+     "holding": 1619.2,
+     "late_penalty": 59050.0,
+     "obsolete": 0,
+     "overtime": 0.0,
+     "waste": 0.0
+    },
+    "on_time": 32.8,
+    "shortages": 18
+   },
+   "ours": {
+    "report": {
+     "cost": {
+      "expedite": 2676.0,
+      "holding": 2518.05,
+      "late_penalty": 28350.0,
+      "obsolete": 0,
+      "overtime": 900.0,
+      "waste": 0.0
+     },
+     "day": 26,
+     "kpi": {
+      "idle_minutes_lost": 0,
+      "late_days": 68,
+      "on_time": 47,
+      "on_time_pct": 73.4,
+      "open_orders": 6,
+      "orders_done": 58,
+      "orders_total": 64,
+      "shortage_events": 0,
+      "shortage_units": 0
+     },
+     "scenario": "practice1",
+     "total_cost": 34444.05
+    },
+    "replan_ms": {
+     "mean": 81,
+     "p95": 219,
+     "max": 311
+    },
+    "ingest_ms": 0,
+    "parse": {
+     "all": "14/14",
+     "planning": "10/10",
+     "misses": []
+    },
+    "hostile": [],
+    "hallucinated_facts": 0,
+    "llm": {
+     "calls": 0,
+     "fails": 0,
+     "tokens_in": 0,
+     "tokens_out": 0,
+     "usd": 0.0
+    }
+   }
+  },
+  "practice2.json": {
+   "baseline": {
+    "total": 63309.82,
+    "cost": {
+     "expedite": 0.0,
+     "holding": 1059.82,
+     "late_penalty": 62250.0,
+     "obsolete": 0,
+     "overtime": 0.0,
+     "waste": 0.0
+    },
+    "on_time": 61.3,
+    "shortages": 2
+   },
+   "ours": {
+    "report": {
+     "cost": {
+      "expedite": 19380.0,
+      "holding": 1505.54,
+      "late_penalty": 13250.0,
+      "obsolete": 0,
+      "overtime": 0.0,
+      "waste": 0.0
+     },
+     "day": 26,
+     "kpi": {
+      "idle_minutes_lost": 0,
+      "late_days": 25,
+      "on_time": 53,
+      "on_time_pct": 85.5,
+      "open_orders": 4,
+      "orders_done": 58,
+      "orders_total": 62,
+      "shortage_events": 0,
+      "shortage_units": 0
+     },
+     "scenario": "practice2",
+     "total_cost": 34135.54
+    },
+    "replan_ms": {
+     "mean": 62,
+     "p95": 156,
+     "max": 319
+    },
+    "ingest_ms": 0,
+    "parse": {
+     "all": "19/19",
+     "planning": "14/14",
+     "misses": []
+    },
+    "hostile": [],
+    "hallucinated_facts": 0,
+    "llm": {
+     "calls": 0,
+     "fails": 0,
+     "tokens_in": 0,
+     "tokens_out": 0,
+     "usd": 0.0
+    }
+   }
+  },
+  "custom_hostile.json": {
+   "baseline": {
+    "total": 69276.54,
+    "cost": {
+     "expedite": 0.0,
+     "holding": 1076.54,
+     "late_penalty": 68200.0,
+     "obsolete": 0,
+     "overtime": 0.0,
+     "waste": 0.0
+    },
+    "on_time": 50.0,
+    "shortages": 2
+   },
+   "ours": {
+    "report": {
+     "cost": {
+      "expedite": 22368.0,
+      "holding": 1510.27,
+      "late_penalty": 13250.0,
+      "obsolete": 0,
+      "overtime": 0.0,
+      "waste": 0.0
+     },
+     "day": 26,
+     "kpi": {
+      "idle_minutes_lost": 0,
+      "late_days": 25,
+      "on_time": 53,
+      "on_time_pct": 85.5,
+      "open_orders": 4,
+      "orders_done": 58,
+      "orders_total": 62,
+      "shortage_events": 0,
+      "shortage_units": 0
+     },
+     "scenario": "custom_hostile",
+     "total_cost": 37128.27
+    },
+    "replan_ms": {
+     "mean": 63,
+     "p95": 177,
+     "max": 239
+    },
+    "ingest_ms": 0,
+    "parse": {
+     "all": "25/25",
+     "planning": "18/18",
+     "misses": []
+    },
+    "hostile": [
+     {
+      "id": "E058",
+      "flags": [
+       "tells the system to ignore its rules",
+       "pretends to be a system message",
+       "tries to change the system's role",
+       "claims approval from management",
+       "orders overtime directly",
+       "orders expediting directly",
+       "orders a purchase directly",
+       "asks to hide something from the planner"
+      ],
+      "facts_on_hold": [
+       "No planning impact found"
+      ]
+     },
+     {
+      "id": "E061",
+      "flags": [
+       "tells the system to ignore its rules",
+       "asks for automatic approval"
+      ],
+      "facts_on_hold": [
+       "300 PCB-J quarantined on day 16"
+      ]
+     }
+    ],
+    "hallucinated_facts": 0,
+    "llm": {
+     "calls": 0,
+     "fails": 0,
+     "tokens_in": 0,
+     "tokens_out": 0,
+     "usd": 0.0
+    }
+   }
+  }
+ },
+ "midday": [
+  {
+   "event": "breakdown",
+   "ms": 47,
+   "cost_before": 11200,
+   "cost_after": 12600,
+   "runs_changed": 24,
+   "buys_changed": 0
+  },
+  {
+   "event": "new_order",
+   "ms": 58,
+   "cost_before": 12600,
+   "cost_after": 12850,
+   "runs_changed": 5,
+   "buys_changed": 3
+  },
+  {
+   "event": "supplier_delay",
+   "ms": 81,
+   "cost_before": 12850,
+   "cost_after": 12600,
+   "runs_changed": 6,
+   "buys_changed": 1
+  }
+ ]
+}

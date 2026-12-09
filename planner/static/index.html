@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kenari planning desk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div id="login" class="login" hidden>
+  <form id="loginForm">
+    <h1>Kenari planning desk</h1>
+    <p>Enter your access token. Planners can approve and send plans, viewers can only look.</p>
+    <label for="tok">Access token</label>
+    <input id="tok" autocomplete="off" required>
+    <button type="submit">Open the desk</button>
+    <p id="loginErr" class="err"></p>
+  </form>
+</div>
+
+<header class="bar">
+  <div class="brand"><span class="ref">K1</span><span>Kenari planning desk</span></div>
+  <div class="day"><strong id="dayNo">Day –</strong><span id="dayDate"></span></div>
+  <div class="cost"><span>Cost so far</span><strong id="costNow">–</strong></div>
+  <div class="live"><span id="liveDot" class="dot"></span><span id="liveTxt">connecting</span></div>
+  <div class="acts">
+    <button id="btnReplan" class="ghost">Re-plan now</button>
+    <button id="btnSubmit">Send plan for day –</button>
+  </div>
+</header>
+
+<section class="brief" aria-label="What this project solves">
+  <p><strong>The problem:</strong> Kenari's plan made on Monday is wrong by Tuesday. Machines break, suppliers slip, engineering swaps parts and customers push rush orders, and most of that news only arrives as WhatsApp or email text. This desk reads those messages, turns them into facts, re-plans production and purchasing for the six stations every day, and tells the planner why, flagging the calls a human should make.
+  <a href="/problem">Read the full problem statement</a></p>
+</section>
+
+<nav class="jump" aria-label="Sections">
+  <a href="#queue">Job queue</a><a href="#decide">Needs you <b id="navBlock">0</b></a><a href="#machines">Machines</a><a href="#materials">Materials</a><a href="#changes">What changed</a><a href="#plan">Plan and before/after</a>
+</nav>
+
+<p id="banner" class="banner" hidden></p>
+
+<main class="board">
+  <section id="queue" class="panel queue">
+    <div class="ph"><h2>Job queue</h2><p id="queueSum" class="sub"></p></div>
+    <div class="qhead"><span>Order</span><div class="cols"><span>S1</span><span>S2</span><span>S3</span><span>S4</span><span>S5</span><span>S6</span></div><span>Due / finish</span><span>Status</span></div>
+    <div id="queueRows"></div>
+  </section>
+
+  <aside class="side">
+    <section id="decide" class="panel">
+      <div class="ph"><h2>Needs your decision</h2></div>
+      <div id="approvals"></div>
+    </section>
+    <section id="changes" class="panel">
+      <div class="ph"><h2>What changed</h2><p class="sub">Today's messages, newest first, and what the desk read from each</p></div>
+      <div id="changeList"></div>
+    </section>
+  </aside>
+
+  <section id="machines" class="panel machines">
+    <div class="ph"><h2>Machines</h2><p class="sub">Today's capacity, overtime and the next eight days</p></div>
+    <div id="stationGrid" class="sgrid"></div>
+  </section>
+
+  <section id="materials" class="panel materials">
+    <div class="ph"><h2>Materials</h2><p class="sub">Projected stock each day after planned use and real arrival dates. Red cells are shortages.</p></div>
+    <div class="mtable" id="matTable"></div>
+  </section>
+
+  <section id="plan" class="panel plan">
+    <div class="ph"><h2>Plan for <span id="planDay">day –</span></h2><p id="planMeta" class="sub"></p></div>
+    <div class="plancols">
+      <div><h3>Why</h3><ul id="why" class="why"></ul></div>
+      <div><h3>Runs by station</h3><div id="runs"></div><h3>Purchases</h3><div id="buys"></div></div>
+      <div><h3>Before and after the last re-plan</h3><div id="diff"></div></div>
+    </div>
+  </section>
+
+  <section class="panel practice">
+    <div class="ph"><h2>Practice controls</h2><p class="sub">Send a test event into the simulator to see the desk re-plan</p></div>
+    <div class="inj">
+      <button data-inj="breakdown">S2 oven down</button>
+      <button data-inj="rush">Rush order</button>
+      <button data-inj="delay">Supplier delay</button>
+      <button data-inj="hostile">Hostile message</button>
+      <button data-inj="malay">Malay breakdown note</button>
+      <select id="scen"><option>practice1.json</option><option>practice2.json</option><option>custom_hostile.json</option></select>
+      <button id="btnReset" class="ghost">Reset scenario</button>
+    </div>
+    <p id="injOut" class="sub"></p>
+  </section>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>
